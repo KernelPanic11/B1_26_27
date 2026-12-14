@@ -119,4 +119,4 @@ def creaturePage():
     return render_template("creature.html")
 
 
-monSite.run(debug=True, port=9876)
+monSite.run(debug=True, host="0.0.0.0", port=9876)
