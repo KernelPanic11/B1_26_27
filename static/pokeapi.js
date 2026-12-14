@@ -12,16 +12,32 @@ async function getNewPkmnFromFetch() {
 
 const pokeInfo = document.getElementById("pokeInfo");
 const pokeBtn = document.getElementById("pokeBtn");
+const pokeSprite = document.getElementById("pokeSprite");
 
 
-pokeBtn.addEventListener("click", () => {
-    console.log("Ici");
-    //newPkmn = getNewPkmnFromFetch();
-    fetch("/pokeapi/api").then(pokeAnswer => pokeAnswer.json()).then(newPokemon => pokeInfo.textContent = newPokemon.name)
-    console.log("Là");
+pokeBtn.addEventListener("click", async () => {
+    const response = await fetch("/pokeapi/api");
+    const pokemon = await response.json();
 
-    console.log("newa = " + newPkmn.name);
-    // pokeInfo.textContent = newPkmn.name;
-    console.log(newPkmn.json());
+    pokeInfo.textContent = pokemon.name;
+    pokeSprite.src = pokemon.sprites.front_default;
 
+    const typesContainer = document.createElement("div");
+    typesContainer.id = "pokemon-types";
+
+
+    pokemon.types.forEach(({ type }) => {
+        const typeElement = document.createElement("span");
+        typeElement.textContent = type.name;
+        typesContainer.append(typeElement);
+    });
+
+
+    const oldContainer = document.getElementById("pokemon-types");
+    if (oldContainer) {
+        oldContainer.replaceWith(typesContainer);
+    } 
+    else {
+        document.body.append(typesContainer);
+    }
 });
